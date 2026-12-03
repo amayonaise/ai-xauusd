@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="id" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>XAUUSD AI Terminal: analisis dan sinyal H1 untuk desk riset emas</title>
+  <meta name="description" content="Terminal kuantitatif XAUUSD H1 berbasis Pure LightGBM, Meta-Labeling EMA dan ADX, filter berita USD, serta pencatatan paper trading demo." />
+  <meta name="theme-color" content="#f7f9f8" />
+  <meta name="site-kind" content="software" />
+  <meta name="page-type" content="software" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/static/assets/system.css" />
+  <link rel="stylesheet" href="/static/assets/ui/cards.css" />
+  <link rel="stylesheet" href="/static/assets/motion/motion.css" />
+  <link rel="stylesheet" href="/static/assets/layout/layout.css" />
+  <link rel="stylesheet" href="/static/assets/icons/icon.css" />
+  <style>
+  :root {
+    --p-bg: #f7f9f8; --p-surface: #ebf0ee; --p-ink: #06525c; --p-muted: #2f737d;
+    --p-accent: #06525c; --p-accent-ink: #f7f9f8; --p-action: #06525c; --p-action-ink: #f7f9f8;
+    --p-inv-bg: #06525c; --p-inv-surface: #205d66; --p-inv-ink: #f7f9f8; --p-inv-muted: #c1d0d2;
+    --p-inv-accent: #f7f9f8; --p-inv-accent-ink: #06525c; --p-inv-action: #f7f9f8; --p-inv-action-ink: #06525c;
+    --font-display: "Epilogue", system-ui, sans-serif;
+    --font-text: "Epilogue", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --display-weight: 400;
+    --display-tracking: -0.035em;
+    --display-tracking-xl: -0.045em;
+    --ly-scale: 0.97;
+  }
+  </style>
+  <link rel="stylesheet" href="/static/styles.css?v=44" />
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="skip-link" href="#top">Langsung ke konten</a>
+      <div class="nav__bar">
+        <a class="nav__logo" href="#sinyal">
+          <span class="mark" data-mark="stack" aria-hidden="true"></span>
+          <span>XAUUSD Desk</span>
+        </a>
+
+        <ul class="nav__links">
+          <li class="nav__item"><a class="nav__link" href="#sinyal" aria-current="page">Sinyal</a></li>
+          <li class="nav__item"><a class="nav__link" href="#grafik">Grafik</a></li>
+          <li class="nav__item"><a class="nav__link" href="#paper">Paper</a></li>
+          <li class="nav__item"><a class="nav__link" href="#backtest">Backtest</a></li>
+        </ul>
+
+        <div class="nav__actions">
+          <a id="health-status-pill" href="#paper" class="health-pill status-healthy" title="Monitor kesehatan model live">
+            <span class="health-dot" aria-hidden="true"></span>
+            <span id="health-status-text">Model Sehat</span>
+          </a>
+          <span id="mt5-status-pill" class="mt5-pill status-pending">
+            <span class="mt5-dot" aria-hidden="true"></span>
+            <span id="mt5-status-text">Menghubungkan MT5</span>
+          </span>
+          <button id="btn-nav-paper" class="btn btn--primary" type="button">Catat paper</button>
+        </div>
+
+        <button class="nav__toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" />
+            <line x1="3" y1="10" x2="17" y2="10" />
+            <line x1="3" y1="14" x2="17" y2="14" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Section 1: Live Signal & Execution Ledger -->
+    <section id="sinyal" class="term-band term-hero" data-enter aria-labelledby="hero-heading">
+      <div class="wrap">
+        <div id="alert-banner" class="alert-banner hidden" role="status"></div>
+
+        <div class="grid split-hero">
+          <div class="col-left">
+            <p class="eyebrow mono" id="candle-time-badge">Menunggu data candle H1...</p>
+            <h1 id="hero-heading">Sinyal XAUUSD H1.</h1>
+
+            <div class="verdict-row">
+              <div class="price-readout mono" id="ref-price">$—</div>
+              <span id="signal-badge" class="verdict-pill hold">HOLD</span>
+            </div>
+            <p id="live-tick-meta" class="live-meta mono">Menghubungkan stream harga live XAU/USD...</p>
+
+            <p id="signal-reason" class="verdict-reason">Memuat analisis model Pure LightGBM dari terminal MetaTrader 5.</p>
+            <p id="primary-status" class="muted mono-meta">Primary EMA+ADX: — · ATR14 / Spread: <span id="atr-spread">—</span></p>
+
+            <div class="prob-meter-wrap">
+              <div class="prob-header">
+                <span>Keyakinan Pure LightGBM P(win) vs ambang <span id="threshold-val" class="mono">0.50</span></span>
+                <span id="prob-display" class="mono strong">—</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div id="prob-fill" class="meter-fill" style="width: 0%"></div>
+                <div id="prob-threshold-marker" class="meter-marker" style="left: 50%"></div>
+              </div>
+              <p id="whatif-row" class="whatif-line mono">What-If BUY: — · What-If SELL: —</p>
+            </div>
+
+            <div class="desk-controls">
+              <div class="ctrl-field">
+                <label for="select-strategy">Model AI</label>
+                <select id="select-strategy">
+                  <option value="phase4_sniper" selected>Phase 4.2 · Bag10+Temp Sniper (0.52 · Non-Asia · SELL D1↓)</option>
+                  <option value="phase4">Phase 4 Baseline (1-Seed · thr 0.50 · Semua Jam)</option>
+                  <option value="phase35">Phase 3.5 Trend (thr 0.34)</option>
+                  <option value="pullback">Trend-Pullback H1 (D1+H4 Dip)</option>
+                </select>
+              </div>
+              <div class="ctrl-field">
+                <label for="input-balance">Saldo ($)</label>
+                <input id="input-balance" type="number" min="100" step="100" value="10000" />
+              </div>
+              <div class="ctrl-field">
+                <label for="input-risk">Risiko dasar (%)</label>
+                <input id="input-risk" type="number" min="0.1" max="5" step="0.1" value="1.0" />
+              </div>
+              <div class="ctrl-field">
+                <label for="select-sizing">Sizing posisi</label>
+                <select id="select-sizing">
+                  <option value="scaled" selected>Prob-Scaled (0.5x–1.5x)</option>
+                  <option value="fixed">Fixed Risk</option>
+                </select>
+              </div>
+              <label class="ctrl-check" for="toggle-auto">
+                <input id="toggle-auto" type="checkbox" />
+                <span>Auto 60d</span>
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button id="btn-refresh" class="btn btn--primary" type="button">Refresh sinyal</button>
+              <button id="btn-paper-step" class="btn btn--secondary" type="button">Catat paper trade</button>
+            </div>
+          </div>
+
+          <div class="col-right">
+            <h2 class="ledger-heading">Rencana trade &amp; proteksi</h2>
+            <dl class="ledger-rows">
+              <div class="ledger-row">
+                <dt>Referensi entry</dt>
+                <dd id="plan-entry" class="mono">—</dd>
+              </div>
+              <div class="ledger-row">
+                <dt id="plan-sl-label">Stop loss (1.5 ATR)</dt>
+                <dd id="plan-sl" class="mono tone-neg">—</dd>
+              </div>
+              <div class="ledger-row">
+                <dt id="plan-tp-label">Take profit (3.6 ATR)</dt>
+                <dd id="plan-tp" class="mono tone-pos">—</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Risk : Reward &amp; batas</dt>
+                <dd id="plan-rr" class="mono">1 : 2.40 · Maks 48 jam</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Saran lot &amp; risiko</dt>
+                <dd id="plan-lots" class="mono strong">—</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Weekend guard (Fri 20:00 UTC)</dt>
+                <dd><span id="weekend-pill" class="state-chip neutral">—</span></dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Filter sesi (Non-Asia)</dt>
+                <dd><span id="session-pill" class="state-chip neutral">—</span></dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Berita USD High-Impact (±60m)</dt>
+                <dd>
+                  <span id="news-pill" class="state-chip neutral">—</span>
+                  <span id="news-source-badge" class="mono muted-inline">—</span>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="upcoming-block">
+              <p class="upcoming-label">Jadwal berita High-Impact USD terdekat</p>
+              <ul id="news-list" class="news-list">
+                <li class="muted-text">Memuat kalender ekonomi...</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: H1 Chart & AI Explainability (Mineral Surface Band) -->
+    <section id="grafik" class="term-band term-band--surface" aria-labelledby="chart-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="chart-heading">Grafik H1 dan pendorong AI. <span class="muted">160 candle tertutup terakhir.</span></h2>
+          <p id="chart-last-ohlc" class="mono muted-meta">—</p>
+        </div>
+
+        <div class="grid split-chart">
+          <div class="chart-col">
+            <div class="chart-frame">
+              <div class="chart-toolbar">
+                <span class="legend-item"><i class="swatch swatch-ema20" aria-hidden="true"></i>EMA 20</span>
+                <span class="legend-item"><i class="swatch swatch-ema50" aria-hidden="true"></i>EMA 50</span>
+                <span id="chart-provider-label" class="muted-meta">XAUUSD · MetaTrader 5</span>
+              </div>
+              <div id="price-chart" class="chart-box"></div>
+            </div>
+          </div>
+
+          <div class="explain-col">
+            <div class="subhead-row">
+              <h3>Kontribusi fitur TreeSHAP</h3>
+              <span id="shap-target-badge" class="state-chip neutral mono">—</span>
+            </div>
+            <div id="shap-list" class="shap-list">
+              <p class="muted-text">Memuat pendorong model...</p>
+            </div>
+
+            <hr class="hairline-sep" />
+
+            <h3>Konteks market &amp; regime</h3>
+            <dl id="regime-grid" class="regime-rows"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Live Paper Trading Ledger (Paper Ground) -->
+    <section id="paper" class="term-band" aria-labelledby="paper-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="paper-heading">Paper trading demo live. <span class="muted">Pencatatan idempoten di SQLite lokal.</span></h2>
+        </div>
+
+        <div id="paper-health-panel" class="health-panel"></div>
+
+        <div id="paper-kpis" class="kpi-ledger"></div>
+        <div id="paper-open-banner" class="open-trade-bar hidden"></div>
+
+        <div class="grid two-tables">
+          <div class="table-col">
+            <h3>Log sinyal terbaru</h3>
+            <div class="table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Candle (UTC)</th>
+                    <th>Harga</th>
+                    <th>Primary</th>
+                    <th>Final</th>
+                    <th>P(win)</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="paper-logs-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="table-col">
+            <h3>Riwayat paper trade tertutup</h3>
+            <div class="table-wrap">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Side</th>
+                    <th>Entry</th>
+                    <th>Exit</th>
+                    <th>Alasan</th>
+                    <th>PnL ($)</th>
+                    <th>R</th>
+                  </tr>
+                </thead>
+                <tbody id="paper-trades-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Walk-Forward OOS Backtest (Inverted Deep Petrol-Teal Band) -->
+    <section id="backtest" class="term-band term-band--inv" aria-labelledby="backtest-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="backtest-heading">Validasi walk-forward 2021–2026. <span class="muted">Hasil jujur di luar sampel.</span></h2>
+          <p id="bt-span-badge" class="mono muted-meta">—</p>
+        </div>
+
+        <div id="bt-comparison-cards" class="bt-kpi-row"></div>
+
+        <div class="bt-models-section">
+          <h3 class="bt-models-title">Perbandingan 5 Model Riset H1 (OOS 2021–2026 · Prob-Scaled + Biaya Penuh)</h3>
+          <div class="table-wrap table-wrap--inv">
+            <table class="ledger-table ledger-table--inv">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Rezim &amp; Aturan</th>
+                  <th>Trades</th>
+                  <th>Win Rate</th>
+                  <th>Profit Factor</th>
+                  <th>Return</th>
+                  <th>Max DD</th>
+                  <th>Sharpe</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="bt-models-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid split-bt">
+          <div class="bt-chart-col">
+            <div class="inv-frame">
+              <div class="chart-toolbar inv-toolbar">
+                <span id="bt-eq-title">Kurva ekuitas OOS (Phase 4 R-Weighted · thr=0.50)</span>
+                <span class="muted-meta">Modal awal $10,000</span>
+              </div>
+              <div id="equity-chart" class="chart-box chart-box--eq"></div>
+            </div>
+          </div>
+
+          <div class="bt-yearly-col">
+            <h3>Performa tahunan OOS</h3>
+            <p class="muted-meta" style="margin-bottom: 14px;">Sudah dipotong spread, slippage, dan swap $0.15/oz/malam</p>
+            <div id="yearly-bars" class="yearly-bars"></div>
+          </div>
+        </div>
+
+        <div class="bt-features-section" style="margin-top: 36px;">
+          <h3 class="bt-models-title">Top 15 fitur Pure LightGBM</h3>
+          <div id="top-features-list" class="features-bars features-bars--2col"></div>
+        </div>
+
+        <div class="bt-all-trades-section">
+          <div class="bt-trades-header">
+            <h3 class="bt-models-title" style="margin-bottom: 0;">Seluruh riwayat trade OOS</h3>
+            <div class="bt-trades-actions">
+              <button id="btn-filter-reset" class="bt-filter-btn" type="button">Reset</button>
+              <button id="btn-export-csv" class="bt-filter-btn bt-filter-btn--primary" type="button">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="bt-filter-bar">
+            <div class="bt-filter-field">
+              <label for="filter-date-from">Dari tanggal</label>
+              <input id="filter-date-from" type="date" />
+            </div>
+            <div class="bt-filter-field">
+              <label for="filter-date-to">Sampai tanggal</label>
+              <input id="filter-date-to" type="date" />
+            </div>
+            <div class="bt-filter-field">
+              <label for="filter-side">Arah (Side)</label>
+              <select id="filter-side">
+                <option value="ALL" selected>Semua</option>
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+              </select>
+            </div>
+            <div class="bt-filter-field">
+              <label for="filter-reason">Alasan Exit</label>
+              <select id="filter-reason">
+                <option value="ALL" selected>Semua</option>
+                <option value="TP">TP</option>
+                <option value="SL">SL</option>
+                <option value="TIMEOUT">TIMEOUT</option>
+                <option value="WEEKEND_CLOSE">WEEKEND_CLOSE</option>
+              </select>
+            </div>
+            <div class="bt-filter-field">
+              <label for="filter-outcome">Hasil Trade</label>
+              <select id="filter-outcome">
+                <option value="ALL" selected>Semua</option>
+                <option value="PROFIT">Profit (&gt; $0)</option>
+                <option value="LOSS">Rugi (&lt;= $0)</option>
+              </select>
+            </div>
+            <div class="bt-filter-field">
+              <label for="filter-sort">Urutkan</label>
+              <select id="filter-sort">
+                <option value="newest" selected>Terbaru</option>
+                <option value="oldest">Terlama</option>
+                <option value="pnl_desc">PnL tertinggi</option>
+                <option value="pnl_asc">PnL terendah</option>
+                <option value="prob_desc">P(win) tertinggi</option>
+              </select>
+            </div>
+            <div class="bt-filter-field">
+              <label for="filter-page-size">Baris / hal</label>
+              <select id="filter-page-size">
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="all">Semua</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="bt-filtered-summary" class="bt-filtered-summary mono">Memuat seluruh riwayat trade OOS...</p>
+
+          <div class="table-wrap table-wrap--inv">
+            <table class="ledger-table ledger-table--inv">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Entry (UTC)</th>
+                  <th>Exit (UTC)</th>
+                  <th>Side</th>
+                  <th>Entry</th>
+                  <th>Exit</th>
+                  <th>P(win)</th>
+                  <th>Alasan</th>
+                  <th>Swap</th>
+                  <th>PnL ($)</th>
+                  <th>R</th>
+                  <th>Equity</th>
+                </tr>
+              </thead>
+              <tbody id="bt-trades-body"></tbody>
+            </table>
+          </div>
+
+          <div class="bt-pagination">
+            <button id="bt-prev-page" class="bt-filter-btn" type="button">← Sebelumnya</button>
+            <span id="bt-page-info" class="mono muted-meta">Halaman 1 / 1</span>
+            <button id="bt-next-page" class="bt-filter-btn" type="button">Berikutnya →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing term-footer">
+    <div class="wrap footer-row">
+      <div class="footer-brand">
+        <span class="mark" data-mark="stack" aria-hidden="true"></span>
+        <span>XAUUSD AI Terminal</span>
+      </div>
+      <p class="footer-note">Phase 4.2 Bag10+Temp LightGBM Sniper · Feed read-only (TwelveData / MetaTrader 5) · Riset kuantitatif, bukan nasihat keuangan.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/static/assets/system.js"></script>
+  <script type="module" src="/static/assets/motion/motion.js"></script>
+  <script src="/static/app.js?v=44"></script>
+</body>
+</html>
