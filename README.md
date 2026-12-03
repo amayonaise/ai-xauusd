@@ -53,7 +53,7 @@ Model utama produksi (**`phase4_sniper` / Phase 4.2**) dibangun melalui walk-for
 └── tests/                        # Unit tests (no-leakage, API, health monitor, email, MT5 guards)
 ```
 
-> Folder `data/`, `models/`, dan `.env` sengaja di-ignore oleh `.gitignore` agar ukuran repo ringan dan kredensial tetap aman.
+> Folder `.env`, database runtime `data/*.db`, `data/cache/`, dan artifak riset eksperimental di-ignore oleh `.gitignore`. Namun dataset historis `data/raw/*.parquet` dan model produksi (`phase42_*`, `phase4_*`, `phase35_*`, `pb_*`) **sudah disertakan di repo** sehingga pengujian di **Linux tanpa MetaTrader 5** dapat langsung dijalankan.
 
 ---
 
@@ -91,12 +91,14 @@ cp .env.example .env
 
 ## 2. Langkah Menjalankan dari Awal
 
-### Langkah A — Cek Koneksi MT5 & Unduh Data Historis (Windows + MT5)
+### Langkah A — (Opsional) Cek MT5 & Refresh Data Historis (Khusus Windows + MT5)
+Data Parquet (`data/raw/*.parquet`) dan model terlatih (`models/phase42_*`, `phase4_*`, `phase35_*`, `pb_*`) **sudah tersedia langsung di repository**, sehingga **pengguna Linux tanpa MetaTrader bisa langsung melewati Langkah A** dan langsung ke Langkah B / C / D atau `pytest`.
+
+Untuk memperbarui data historis terbaru dari terminal MT5 Windows:
 ```powershell
 python scripts\check_mt5.py
 python scripts\download_data.py
 ```
-Data OHLCV `XAUUSD` (`H1`, `H4`, `D1`) dan intermarket (`XAGUSD`, `EURUSD`, `USDJPY`, `US500`) akan tersimpan sebagai Parquet di `data/raw/`.
 
 ### Langkah B — Latih Model Produksi (`Phase 4.2` + `Phase 4` Pembanding)
 ```powershell
@@ -160,10 +162,14 @@ python scripts\run_mt5_demo_trader.py --loop --fixed-lot 0 --balance 10000 --ris
 ## 3. Menjalankan Automated Tests
 
 ```powershell
+# Windows (dengan package MetaTrader5)
 pytest tests -v
+
+# Linux / VPS (tanpa MetaTrader5)
+pytest tests -v --ignore=tests/test_mt5_executor.py
 ```
-- **Windows (dengan package `MetaTrader5`):** `47` test (`no-leakage`, `BaggedTempLightGBMMetaModel`, `dashboard_api`, `d1_sell_guard`, `health_monitor`, `email_notifier`, `live_stream`, `mt5_executor`, `twelvedata_and_auth`).
-- **Linux VPS (tanpa `MetaTrader5`):** `pytest` akan mengabaikan/tidak menjalankan ketergantungan terminal MT5; test suite core & API (`41` test saat `test_mt5_executor.py` dikecualikan atau sesuaikan environment) tetap lolos penuh.
+- **Windows:** `47` test (`no-leakage`, `BaggedTempLightGBMMetaModel`, `dashboard_api`, `d1_sell_guard`, `health_monitor`, `email_notifier`, `live_stream`, `mt5_executor`, `twelvedata_and_auth`).
+- **Linux / VPS (tanpa `MetaTrader5`):** jalankan dengan `--ignore=tests/test_mt5_executor.py` (`41` test core, model, API, & `Phase 4.2` lolos tanpa memerlukan terminal Windows MT5).
 
 ---
 

@@ -1,0 +1,1496 @@
+{
+  "generated_at_utc": "2026-11-30 02:58:16 UTC",
+  "phase": "Trend-Pullback H1 (D1+H4 Aligned Pullback) + Pure LightGBM Meta-AI",
+  "symbol": "XAUUSD",
+  "timeframe": "H1",
+  "intermarket_symbols": [
+    "XAGUSD",
+    "EURUSD",
+    "USDJPY",
+    "US500"
+  ],
+  "primary_strategy": {
+    "name": "d1_h4_ema20_pullback",
+    "rsi_buy_max": 48.0,
+    "rsi_sell_min": 52.0,
+    "train_candidate_step": 6
+  },
+  "triple_barrier": {
+    "horizon_bars": 48,
+    "tp_atr_mult": 3.2,
+    "sl_atr_mult": 1.5
+  },
+  "friction_and_protection": {
+    "min_spread_usd": 0.2,
+    "slippage_usd_per_side": 0.1,
+    "swap_usd_per_oz_per_night": 0.15,
+    "close_before_weekend": true,
+    "friday_cutoff_utc_hour": 20,
+    "base_risk_per_trade": 0.01,
+    "prob_sizing_range": "0.5x - 1.5x over +0.12"
+  },
+  "total_bars": 46334,
+  "total_candidate_bars": 10239,
+  "candidate_win_rate_all": 0.3435,
+  "oos_bars": 28688,
+  "oos_span": {
+    "start": "2021-11-15 17:00 UTC",
+    "end": "2026-11-25 16:00 UTC"
+  },
+  "oos_classification": {
+    "candidate_count": 6131,
+    "spaced_candidate_count": 1419,
+    "base_win_rate": 0.3588,
+    "roc_auc_all": 0.4904,
+    "roc_auc_spaced": 0.4991,
+    "brier_score": 0.2332,
+    "mean_pred_prob": 0.3275,
+    "prob_quantiles": {
+      "min": 0.1776,
+      "p25": 0.3186,
+      "p50": 0.3342,
+      "p75": 0.34,
+      "max": 0.5648
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_raw_candidates": 4100,
+      "test_bars": 2914,
+      "test_candidates": 589,
+      "test_start": "2021-11-15 17:00 UTC",
+      "test_end": "2022-05-13 23:00 UTC",
+      "best_iteration": 99,
+      "fold_roc_auc": 0.494
+    },
+    {
+      "fold": 2,
+      "train_raw_candidates": 4687,
+      "test_bars": 2952,
+      "test_candidates": 694,
+      "test_start": "2022-05-16 01:00 UTC",
+      "test_end": "2022-11-10 16:00 UTC",
+      "best_iteration": 164,
+      "fold_roc_auc": 0.5388
+    },
+    {
+      "fold": 3,
+      "train_raw_candidates": 5391,
+      "test_bars": 2866,
+      "test_candidates": 707,
+      "test_start": "2022-11-10 17:00 UTC",
+      "test_end": "2023-05-09 16:00 UTC",
+      "best_iteration": 4,
+      "fold_roc_auc": 0.532
+    },
+    {
+      "fold": 4,
+      "train_raw_candidates": 6075,
+      "test_bars": 2943,
+      "test_candidates": 535,
+      "test_start": "2023-05-09 17:00 UTC",
+      "test_end": "2023-11-03 22:00 UTC",
+      "best_iteration": 6,
+      "fold_roc_auc": 0.5784
+    },
+    {
+      "fold": 5,
+      "train_raw_candidates": 6625,
+      "test_bars": 2905,
+      "test_candidates": 572,
+      "test_start": "2023-11-06 01:00 UTC",
+      "test_end": "2024-05-03 16:00 UTC",
+      "best_iteration": 193,
+      "fold_roc_auc": 0.3724
+    },
+    {
+      "fold": 6,
+      "train_raw_candidates": 7205,
+      "test_bars": 2937,
+      "test_candidates": 598,
+      "test_start": "2024-05-03 17:00 UTC",
+      "test_end": "2024-10-30 16:00 UTC",
+      "best_iteration": 1,
+      "fold_roc_auc": 0.4731
+    },
+    {
+      "fold": 7,
+      "train_raw_candidates": 7802,
+      "test_bars": 2861,
+      "test_candidates": 668,
+      "test_start": "2024-10-30 17:00 UTC",
+      "test_end": "2025-04-28 16:00 UTC",
+      "best_iteration": 7,
+      "fold_roc_auc": 0.472
+    },
+    {
+      "fold": 8,
+      "train_raw_candidates": 8447,
+      "test_bars": 2063,
+      "test_candidates": 501,
+      "test_start": "2025-04-28 17:00 UTC",
+      "test_end": "2025-10-24 23:00 UTC",
+      "best_iteration": 1,
+      "fold_roc_auc": 0.5209
+    },
+    {
+      "fold": 9,
+      "train_raw_candidates": 8965,
+      "test_bars": 2860,
+      "test_candidates": 494,
+      "test_start": "2025-10-27 00:00 UTC",
+      "test_end": "2026-04-23 16:00 UTC",
+      "best_iteration": 1,
+      "fold_roc_auc": 0.536
+    },
+    {
+      "fold": 10,
+      "train_raw_candidates": 9465,
+      "test_bars": 2810,
+      "test_candidates": 663,
+      "test_start": "2026-04-23 17:00 UTC",
+      "test_end": "2026-10-20 16:00 UTC",
+      "best_iteration": 127,
+      "fold_roc_auc": 0.5423
+    },
+    {
+      "fold": 11,
+      "train_raw_candidates": 10117,
+      "test_bars": 577,
+      "test_candidates": 110,
+      "test_start": "2026-10-20 17:00 UTC",
+      "test_end": "2026-11-25 16:00 UTC",
+      "best_iteration": 60,
+      "fold_roc_auc": 0.43
+    }
+  ],
+  "fixed_threshold_sweep": [
+    {
+      "threshold": 0.28,
+      "total_trades": 915,
+      "buy_trades": 602,
+      "sell_trades": 313,
+      "win_rate": 0.3607,
+      "profit_factor": 0.963,
+      "expectancy_usd": -1.9,
+      "expectancy_r": -0.0112,
+      "total_return_pct": -17.39,
+      "max_drawdown_pct": 35.83,
+      "sharpe_daily": -0.074,
+      "total_swap_usd": 471.7,
+      "final_equity": 8260.9,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 23,
+          "win_rate": 0.2609,
+          "profit_factor": 0.553,
+          "net_pnl_usd": -775.94
+        },
+        {
+          "year": 2022,
+          "trades": 202,
+          "win_rate": 0.3614,
+          "profit_factor": 0.964,
+          "net_pnl_usd": -415.56
+        },
+        {
+          "year": 2023,
+          "trades": 186,
+          "win_rate": 0.3548,
+          "profit_factor": 0.861,
+          "net_pnl_usd": -1427.75
+        },
+        {
+          "year": 2024,
+          "trades": 168,
+          "win_rate": 0.3333,
+          "profit_factor": 0.93,
+          "net_pnl_usd": -579.14
+        },
+        {
+          "year": 2025,
+          "trades": 180,
+          "win_rate": 0.4056,
+          "profit_factor": 1.197,
+          "net_pnl_usd": 1546.31
+        },
+        {
+          "year": 2026,
+          "trades": 156,
+          "win_rate": 0.359,
+          "profit_factor": 0.989,
+          "net_pnl_usd": -87.02
+        }
+      ]
+    },
+    {
+      "threshold": 0.31,
+      "total_trades": 852,
+      "buy_trades": 577,
+      "sell_trades": 275,
+      "win_rate": 0.3603,
+      "profit_factor": 0.956,
+      "expectancy_usd": -2.27,
+      "expectancy_r": -0.0156,
+      "total_return_pct": -19.38,
+      "max_drawdown_pct": 37.42,
+      "sharpe_daily": -0.101,
+      "total_swap_usd": 441.46,
+      "final_equity": 8062.06,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 20,
+          "win_rate": 0.3,
+          "profit_factor": 0.677,
+          "net_pnl_usd": -466.95
+        },
+        {
+          "year": 2022,
+          "trades": 171,
+          "win_rate": 0.3567,
+          "profit_factor": 0.933,
+          "net_pnl_usd": -681.51
+        },
+        {
+          "year": 2023,
+          "trades": 180,
+          "win_rate": 0.3556,
+          "profit_factor": 0.854,
+          "net_pnl_usd": -1453.17
+        },
+        {
+          "year": 2024,
+          "trades": 160,
+          "win_rate": 0.325,
+          "profit_factor": 0.901,
+          "net_pnl_usd": -765.27
+        },
+        {
+          "year": 2025,
+          "trades": 180,
+          "win_rate": 0.4056,
+          "profit_factor": 1.197,
+          "net_pnl_usd": 1508.0
+        },
+        {
+          "year": 2026,
+          "trades": 141,
+          "win_rate": 0.3617,
+          "profit_factor": 0.989,
+          "net_pnl_usd": -79.04
+        }
+      ]
+    },
+    {
+      "threshold": 0.34,
+      "total_trades": 394,
+      "buy_trades": 257,
+      "sell_trades": 137,
+      "win_rate": 0.3782,
+      "profit_factor": 1.052,
+      "expectancy_usd": 3.28,
+      "expectancy_r": 0.0407,
+      "total_return_pct": 12.93,
+      "max_drawdown_pct": 18.54,
+      "sharpe_daily": 0.208,
+      "total_swap_usd": 253.66,
+      "final_equity": 11292.91,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 17,
+          "win_rate": 0.3529,
+          "profit_factor": 0.868,
+          "net_pnl_usd": -150.87
+        },
+        {
+          "year": 2022,
+          "trades": 85,
+          "win_rate": 0.3882,
+          "profit_factor": 1.103,
+          "net_pnl_usd": 519.44
+        },
+        {
+          "year": 2023,
+          "trades": 16,
+          "win_rate": 0.375,
+          "profit_factor": 0.677,
+          "net_pnl_usd": -350.2
+        },
+        {
+          "year": 2024,
+          "trades": 50,
+          "win_rate": 0.32,
+          "profit_factor": 0.797,
+          "net_pnl_usd": -715.83
+        },
+        {
+          "year": 2025,
+          "trades": 118,
+          "win_rate": 0.3898,
+          "profit_factor": 1.133,
+          "net_pnl_usd": 955.5
+        },
+        {
+          "year": 2026,
+          "trades": 108,
+          "win_rate": 0.3889,
+          "profit_factor": 1.149,
+          "net_pnl_usd": 1034.86
+        }
+      ]
+    },
+    {
+      "threshold": 0.36,
+      "total_trades": 179,
+      "buy_trades": 79,
+      "sell_trades": 100,
+      "win_rate": 0.3799,
+      "profit_factor": 1.045,
+      "expectancy_usd": 3.0,
+      "expectancy_r": 0.0392,
+      "total_return_pct": 5.37,
+      "max_drawdown_pct": 13.06,
+      "sharpe_daily": 0.135,
+      "total_swap_usd": 88.65,
+      "final_equity": 10536.58,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 14,
+          "win_rate": 0.3571,
+          "profit_factor": 0.853,
+          "net_pnl_usd": -135.53
+        },
+        {
+          "year": 2022,
+          "trades": 57,
+          "win_rate": 0.4035,
+          "profit_factor": 1.249,
+          "net_pnl_usd": 865.18
+        },
+        {
+          "year": 2023,
+          "trades": 16,
+          "win_rate": 0.375,
+          "profit_factor": 0.676,
+          "net_pnl_usd": -363.11
+        },
+        {
+          "year": 2024,
+          "trades": 28,
+          "win_rate": 0.4286,
+          "profit_factor": 1.285,
+          "net_pnl_usd": 501.21
+        },
+        {
+          "year": 2026,
+          "trades": 64,
+          "win_rate": 0.3438,
+          "profit_factor": 0.928,
+          "net_pnl_usd": -331.18
+        }
+      ]
+    },
+    {
+      "threshold": 0.38,
+      "total_trades": 129,
+      "buy_trades": 66,
+      "sell_trades": 63,
+      "win_rate": 0.4031,
+      "profit_factor": 1.151,
+      "expectancy_usd": 9.65,
+      "expectancy_r": 0.1012,
+      "total_return_pct": 12.45,
+      "max_drawdown_pct": 10.97,
+      "sharpe_daily": 0.297,
+      "total_swap_usd": 62.71,
+      "final_equity": 11245.3,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 10,
+          "win_rate": 0.3,
+          "profit_factor": 0.56,
+          "net_pnl_usd": -315.53
+        },
+        {
+          "year": 2022,
+          "trades": 37,
+          "win_rate": 0.4054,
+          "profit_factor": 1.351,
+          "net_pnl_usd": 763.11
+        },
+        {
+          "year": 2023,
+          "trades": 16,
+          "win_rate": 0.3125,
+          "profit_factor": 0.647,
+          "net_pnl_usd": -422.59
+        },
+        {
+          "year": 2024,
+          "trades": 26,
+          "win_rate": 0.4615,
+          "profit_factor": 1.472,
+          "net_pnl_usd": 708.89
+        },
+        {
+          "year": 2026,
+          "trades": 40,
+          "win_rate": 0.425,
+          "profit_factor": 1.192,
+          "net_pnl_usd": 511.41
+        }
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "total_trades": 77,
+      "buy_trades": 41,
+      "sell_trades": 36,
+      "win_rate": 0.4026,
+      "profit_factor": 1.116,
+      "expectancy_usd": 7.01,
+      "expectancy_r": 0.0783,
+      "total_return_pct": 5.4,
+      "max_drawdown_pct": 10.28,
+      "sharpe_daily": 0.182,
+      "total_swap_usd": 30.77,
+      "final_equity": 10539.94,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 3,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -313.95
+        },
+        {
+          "year": 2022,
+          "trades": 20,
+          "win_rate": 0.35,
+          "profit_factor": 0.984,
+          "net_pnl_usd": -19.53
+        },
+        {
+          "year": 2023,
+          "trades": 10,
+          "win_rate": 0.3,
+          "profit_factor": 0.64,
+          "net_pnl_usd": -256.39
+        },
+        {
+          "year": 2024,
+          "trades": 21,
+          "win_rate": 0.4762,
+          "profit_factor": 1.512,
+          "net_pnl_usd": 568.57
+        },
+        {
+          "year": 2026,
+          "trades": 23,
+          "win_rate": 0.4783,
+          "profit_factor": 1.447,
+          "net_pnl_usd": 561.24
+        }
+      ]
+    },
+    {
+      "threshold": 0.42,
+      "total_trades": 46,
+      "buy_trades": 25,
+      "sell_trades": 21,
+      "win_rate": 0.3913,
+      "profit_factor": 1.074,
+      "expectancy_usd": 4.63,
+      "expectancy_r": 0.0557,
+      "total_return_pct": 2.13,
+      "max_drawdown_pct": 10.8,
+      "sharpe_daily": 0.098,
+      "total_swap_usd": 22.0,
+      "final_equity": 10213.11,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 2,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -209.96
+        },
+        {
+          "year": 2022,
+          "trades": 10,
+          "win_rate": 0.5,
+          "profit_factor": 2.295,
+          "net_pnl_usd": 581.48
+        },
+        {
+          "year": 2023,
+          "trades": 7,
+          "win_rate": 0.1429,
+          "profit_factor": 0.304,
+          "net_pnl_usd": -456.25
+        },
+        {
+          "year": 2024,
+          "trades": 14,
+          "win_rate": 0.3571,
+          "profit_factor": 0.771,
+          "net_pnl_usd": -214.13
+        },
+        {
+          "year": 2026,
+          "trades": 13,
+          "win_rate": 0.5385,
+          "profit_factor": 1.815,
+          "net_pnl_usd": 511.97
+        }
+      ]
+    },
+    {
+      "threshold": 0.44,
+      "total_trades": 22,
+      "buy_trades": 14,
+      "sell_trades": 8,
+      "win_rate": 0.2727,
+      "profit_factor": 0.788,
+      "expectancy_usd": -14.78,
+      "expectancy_r": -0.1409,
+      "total_return_pct": -3.25,
+      "max_drawdown_pct": 9.28,
+      "sharpe_daily": -0.163,
+      "total_swap_usd": 14.89,
+      "final_equity": 9674.83,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 1,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -105.97
+        },
+        {
+          "year": 2022,
+          "trades": 6,
+          "win_rate": 0.5,
+          "profit_factor": 2.637,
+          "net_pnl_usd": 382.28
+        },
+        {
+          "year": 2023,
+          "trades": 5,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -543.61
+        },
+        {
+          "year": 2024,
+          "trades": 7,
+          "win_rate": 0.2857,
+          "profit_factor": 0.86,
+          "net_pnl_usd": -63.05
+        },
+        {
+          "year": 2026,
+          "trades": 3,
+          "win_rate": 0.3333,
+          "profit_factor": 1.026,
+          "net_pnl_usd": 5.18
+        }
+      ]
+    },
+    {
+      "threshold": 0.47,
+      "total_trades": 5,
+      "buy_trades": 4,
+      "sell_trades": 1,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "expectancy_usd": -105.02,
+      "expectancy_r": -1.073,
+      "total_return_pct": -5.25,
+      "max_drawdown_pct": 5.25,
+      "sharpe_daily": -0.701,
+      "total_swap_usd": 2.44,
+      "final_equity": 9474.88,
+      "yearly_summary": [
+        {
+          "year": 2022,
+          "trades": 1,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -106.34
+        },
+        {
+          "year": 2023,
+          "trades": 2,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -211.52
+        },
+        {
+          "year": 2024,
+          "trades": 2,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -207.26
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "total_trades": 5,
+      "buy_trades": 4,
+      "sell_trades": 1,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "expectancy_usd": -105.08,
+      "expectancy_r": -1.0736,
+      "total_return_pct": -5.25,
+      "max_drawdown_pct": 5.25,
+      "sharpe_daily": -0.702,
+      "total_swap_usd": 2.66,
+      "final_equity": 9474.6,
+      "yearly_summary": [
+        {
+          "year": 2022,
+          "trades": 1,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -106.34
+        },
+        {
+          "year": 2023,
+          "trades": 3,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -316.71
+        },
+        {
+          "year": 2024,
+          "trades": 1,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -102.35
+        }
+      ]
+    }
+  ],
+  "scaled_threshold_sweep": [
+    {
+      "threshold": 0.28,
+      "total_trades": 915,
+      "buy_trades": 602,
+      "sell_trades": 313,
+      "win_rate": 0.3607,
+      "profit_factor": 0.963,
+      "expectancy_usd": -1.86,
+      "expectancy_r": -0.0112,
+      "total_return_pct": -17.05,
+      "max_drawdown_pct": 36.71,
+      "sharpe_daily": -0.072,
+      "total_swap_usd": 441.68,
+      "final_equity": 8295.06,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 23,
+          "win_rate": 0.2609,
+          "profit_factor": 0.59,
+          "net_pnl_usd": -784.61
+        },
+        {
+          "year": 2022,
+          "trades": 202,
+          "win_rate": 0.3614,
+          "profit_factor": 0.958,
+          "net_pnl_usd": -461.76
+        },
+        {
+          "year": 2023,
+          "trades": 186,
+          "win_rate": 0.3548,
+          "profit_factor": 0.83,
+          "net_pnl_usd": -1556.82
+        },
+        {
+          "year": 2024,
+          "trades": 168,
+          "win_rate": 0.3333,
+          "profit_factor": 0.934,
+          "net_pnl_usd": -529.79
+        },
+        {
+          "year": 2025,
+          "trades": 180,
+          "win_rate": 0.4056,
+          "profit_factor": 1.201,
+          "net_pnl_usd": 1533.45
+        },
+        {
+          "year": 2026,
+          "trades": 156,
+          "win_rate": 0.359,
+          "profit_factor": 1.012,
+          "net_pnl_usd": 94.59
+        }
+      ]
+    },
+    {
+      "threshold": 0.31,
+      "total_trades": 852,
+      "buy_trades": 577,
+      "sell_trades": 275,
+      "win_rate": 0.3603,
+      "profit_factor": 0.972,
+      "expectancy_usd": -1.17,
+      "expectancy_r": -0.0156,
+      "total_return_pct": -9.98,
+      "max_drawdown_pct": 29.04,
+      "sharpe_daily": -0.048,
+      "total_swap_usd": 349.44,
+      "final_equity": 9002.14,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 20,
+          "win_rate": 0.3,
+          "profit_factor": 0.687,
+          "net_pnl_usd": -429.89
+        },
+        {
+          "year": 2022,
+          "trades": 171,
+          "win_rate": 0.3567,
+          "profit_factor": 0.947,
+          "net_pnl_usd": -427.92
+        },
+        {
+          "year": 2023,
+          "trades": 180,
+          "win_rate": 0.3556,
+          "profit_factor": 0.819,
+          "net_pnl_usd": -1274.32
+        },
+        {
+          "year": 2024,
+          "trades": 160,
+          "win_rate": 0.325,
+          "profit_factor": 0.938,
+          "net_pnl_usd": -405.3
+        },
+        {
+          "year": 2025,
+          "trades": 180,
+          "win_rate": 0.4056,
+          "profit_factor": 1.205,
+          "net_pnl_usd": 1287.38
+        },
+        {
+          "year": 2026,
+          "trades": 141,
+          "win_rate": 0.3617,
+          "profit_factor": 1.039,
+          "net_pnl_usd": 252.19
+        }
+      ]
+    },
+    {
+      "threshold": 0.34,
+      "total_trades": 394,
+      "buy_trades": 257,
+      "sell_trades": 137,
+      "win_rate": 0.3782,
+      "profit_factor": 1.081,
+      "expectancy_usd": 3.58,
+      "expectancy_r": 0.0407,
+      "total_return_pct": 14.12,
+      "max_drawdown_pct": 17.49,
+      "sharpe_daily": 0.265,
+      "total_swap_usd": 168.79,
+      "final_equity": 11411.57,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 17,
+          "win_rate": 0.3529,
+          "profit_factor": 0.769,
+          "net_pnl_usd": -214.79
+        },
+        {
+          "year": 2022,
+          "trades": 85,
+          "win_rate": 0.3882,
+          "profit_factor": 1.186,
+          "net_pnl_usd": 729.09
+        },
+        {
+          "year": 2023,
+          "trades": 16,
+          "win_rate": 0.375,
+          "profit_factor": 0.507,
+          "net_pnl_usd": -641.27
+        },
+        {
+          "year": 2024,
+          "trades": 50,
+          "win_rate": 0.32,
+          "profit_factor": 1.002,
+          "net_pnl_usd": 4.25
+        },
+        {
+          "year": 2025,
+          "trades": 118,
+          "win_rate": 0.3898,
+          "profit_factor": 1.135,
+          "net_pnl_usd": 513.88
+        },
+        {
+          "year": 2026,
+          "trades": 108,
+          "win_rate": 0.3889,
+          "profit_factor": 1.205,
+          "net_pnl_usd": 1020.42
+        }
+      ]
+    },
+    {
+      "threshold": 0.36,
+      "total_trades": 179,
+      "buy_trades": 79,
+      "sell_trades": 100,
+      "win_rate": 0.3799,
+      "profit_factor": 1.054,
+      "expectancy_usd": 2.64,
+      "expectancy_r": 0.0392,
+      "total_return_pct": 4.73,
+      "max_drawdown_pct": 14.01,
+      "sharpe_daily": 0.138,
+      "total_swap_usd": 65.01,
+      "final_equity": 10473.16,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 14,
+          "win_rate": 0.3571,
+          "profit_factor": 0.759,
+          "net_pnl_usd": -157.92
+        },
+        {
+          "year": 2022,
+          "trades": 57,
+          "win_rate": 0.4035,
+          "profit_factor": 1.254,
+          "net_pnl_usd": 637.96
+        },
+        {
+          "year": 2023,
+          "trades": 16,
+          "win_rate": 0.375,
+          "profit_factor": 0.521,
+          "net_pnl_usd": -558.85
+        },
+        {
+          "year": 2024,
+          "trades": 28,
+          "win_rate": 0.4286,
+          "profit_factor": 1.434,
+          "net_pnl_usd": 578.14
+        },
+        {
+          "year": 2026,
+          "trades": 64,
+          "win_rate": 0.3438,
+          "profit_factor": 0.992,
+          "net_pnl_usd": -26.17
+        }
+      ]
+    },
+    {
+      "threshold": 0.38,
+      "total_trades": 129,
+      "buy_trades": 66,
+      "sell_trades": 63,
+      "win_rate": 0.4031,
+      "profit_factor": 1.093,
+      "expectancy_usd": 4.17,
+      "expectancy_r": 0.1012,
+      "total_return_pct": 5.38,
+      "max_drawdown_pct": 12.02,
+      "sharpe_daily": 0.182,
+      "total_swap_usd": 44.37,
+      "final_equity": 10538.3,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 10,
+          "win_rate": 0.3,
+          "profit_factor": 0.538,
+          "net_pnl_usd": -205.05
+        },
+        {
+          "year": 2022,
+          "trades": 37,
+          "win_rate": 0.4054,
+          "profit_factor": 1.278,
+          "net_pnl_usd": 417.12
+        },
+        {
+          "year": 2023,
+          "trades": 16,
+          "win_rate": 0.3125,
+          "profit_factor": 0.474,
+          "net_pnl_usd": -561.34
+        },
+        {
+          "year": 2024,
+          "trades": 26,
+          "win_rate": 0.4615,
+          "profit_factor": 1.436,
+          "net_pnl_usd": 485.09
+        },
+        {
+          "year": 2026,
+          "trades": 40,
+          "win_rate": 0.425,
+          "profit_factor": 1.245,
+          "net_pnl_usd": 402.47
+        }
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "total_trades": 77,
+      "buy_trades": 41,
+      "sell_trades": 36,
+      "win_rate": 0.4026,
+      "profit_factor": 1.03,
+      "expectancy_usd": 1.28,
+      "expectancy_r": 0.0783,
+      "total_return_pct": 0.98,
+      "max_drawdown_pct": 10.57,
+      "sharpe_daily": 0.057,
+      "total_swap_usd": 22.21,
+      "final_equity": 10098.33,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 3,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -163.81
+        },
+        {
+          "year": 2022,
+          "trades": 20,
+          "win_rate": 0.35,
+          "profit_factor": 1.003,
+          "net_pnl_usd": 2.97
+        },
+        {
+          "year": 2023,
+          "trades": 10,
+          "win_rate": 0.3,
+          "profit_factor": 0.431,
+          "net_pnl_usd": -401.8
+        },
+        {
+          "year": 2024,
+          "trades": 21,
+          "win_rate": 0.4762,
+          "profit_factor": 1.371,
+          "net_pnl_usd": 302.98
+        },
+        {
+          "year": 2026,
+          "trades": 23,
+          "win_rate": 0.4783,
+          "profit_factor": 1.468,
+          "net_pnl_usd": 357.99
+        }
+      ]
+    },
+    {
+      "threshold": 0.42,
+      "total_trades": 46,
+      "buy_trades": 25,
+      "sell_trades": 21,
+      "win_rate": 0.3913,
+      "profit_factor": 0.89,
+      "expectancy_usd": -4.82,
+      "expectancy_r": 0.0557,
+      "total_return_pct": -2.22,
+      "max_drawdown_pct": 9.37,
+      "sharpe_daily": -0.11,
+      "total_swap_usd": 14.46,
+      "final_equity": 9778.15,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 2,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -120.09
+        },
+        {
+          "year": 2022,
+          "trades": 10,
+          "win_rate": 0.5,
+          "profit_factor": 1.708,
+          "net_pnl_usd": 248.24
+        },
+        {
+          "year": 2023,
+          "trades": 7,
+          "win_rate": 0.1429,
+          "profit_factor": 0.21,
+          "net_pnl_usd": -441.59
+        },
+        {
+          "year": 2024,
+          "trades": 14,
+          "win_rate": 0.3571,
+          "profit_factor": 0.743,
+          "net_pnl_usd": -154.91
+        },
+        {
+          "year": 2026,
+          "trades": 13,
+          "win_rate": 0.5385,
+          "profit_factor": 1.649,
+          "net_pnl_usd": 246.5
+        }
+      ]
+    },
+    {
+      "threshold": 0.44,
+      "total_trades": 22,
+      "buy_trades": 14,
+      "sell_trades": 8,
+      "win_rate": 0.2727,
+      "profit_factor": 0.625,
+      "expectancy_usd": -17.99,
+      "expectancy_r": -0.1409,
+      "total_return_pct": -3.96,
+      "max_drawdown_pct": 7.23,
+      "sharpe_daily": -0.311,
+      "total_swap_usd": 9.13,
+      "final_equity": 9604.12,
+      "yearly_summary": [
+        {
+          "year": 2021,
+          "trades": 1,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -58.94
+        },
+        {
+          "year": 2022,
+          "trades": 6,
+          "win_rate": 0.5,
+          "profit_factor": 1.724,
+          "net_pnl_usd": 133.96
+        },
+        {
+          "year": 2023,
+          "trades": 5,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -406.56
+        },
+        {
+          "year": 2024,
+          "trades": 7,
+          "win_rate": 0.2857,
+          "profit_factor": 0.751,
+          "net_pnl_usd": -73.61
+        },
+        {
+          "year": 2026,
+          "trades": 3,
+          "win_rate": 0.3333,
+          "profit_factor": 1.085,
+          "net_pnl_usd": 9.28
+        }
+      ]
+    },
+    {
+      "threshold": 0.47,
+      "total_trades": 5,
+      "buy_trades": 4,
+      "sell_trades": 1,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "expectancy_usd": -78.61,
+      "expectancy_r": -1.073,
+      "total_return_pct": -3.93,
+      "max_drawdown_pct": 3.93,
+      "sharpe_daily": -0.694,
+      "total_swap_usd": 2.02,
+      "final_equity": 9606.96,
+      "yearly_summary": [
+        {
+          "year": 2022,
+          "trades": 1,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -80.38
+        },
+        {
+          "year": 2023,
+          "trades": 2,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -153.33
+        },
+        {
+          "year": 2024,
+          "trades": 2,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -159.32
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "total_trades": 5,
+      "buy_trades": 4,
+      "sell_trades": 1,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "expectancy_usd": -62.81,
+      "expectancy_r": -1.0736,
+      "total_return_pct": -3.14,
+      "max_drawdown_pct": 3.14,
+      "sharpe_daily": -0.692,
+      "total_swap_usd": 1.9,
+      "final_equity": 9685.95,
+      "yearly_summary": [
+        {
+          "year": 2022,
+          "trades": 1,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -53.8
+        },
+        {
+          "year": 2023,
+          "trades": 3,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -205.11
+        },
+        {
+          "year": 2024,
+          "trades": 1,
+          "win_rate": 0.0,
+          "profit_factor": 0.0,
+          "net_pnl_usd": -55.14
+        }
+      ]
+    }
+  ],
+  "selected_pb_lgbm_fixed": {
+    "threshold": 0.34,
+    "total_trades": 394,
+    "buy_trades": 257,
+    "sell_trades": 137,
+    "win_rate": 0.3782,
+    "profit_factor": 1.052,
+    "expectancy_usd": 3.28,
+    "expectancy_r": 0.0407,
+    "total_return_pct": 12.93,
+    "max_drawdown_pct": 18.54,
+    "sharpe_daily": 0.208,
+    "total_swap_usd": 253.66,
+    "final_equity": 11292.91,
+    "yearly_summary": [
+      {
+        "year": 2021,
+        "trades": 17,
+        "win_rate": 0.3529,
+        "profit_factor": 0.868,
+        "net_pnl_usd": -150.87
+      },
+      {
+        "year": 2022,
+        "trades": 85,
+        "win_rate": 0.3882,
+        "profit_factor": 1.103,
+        "net_pnl_usd": 519.44
+      },
+      {
+        "year": 2023,
+        "trades": 16,
+        "win_rate": 0.375,
+        "profit_factor": 0.677,
+        "net_pnl_usd": -350.2
+      },
+      {
+        "year": 2024,
+        "trades": 50,
+        "win_rate": 0.32,
+        "profit_factor": 0.797,
+        "net_pnl_usd": -715.83
+      },
+      {
+        "year": 2025,
+        "trades": 118,
+        "win_rate": 0.3898,
+        "profit_factor": 1.133,
+        "net_pnl_usd": 955.5
+      },
+      {
+        "year": 2026,
+        "trades": 108,
+        "win_rate": 0.3889,
+        "profit_factor": 1.149,
+        "net_pnl_usd": 1034.86
+      }
+    ]
+  },
+  "selected_pb_lgbm_scaled_same_thr": {
+    "threshold": 0.34,
+    "total_trades": 394,
+    "buy_trades": 257,
+    "sell_trades": 137,
+    "win_rate": 0.3782,
+    "profit_factor": 1.081,
+    "expectancy_usd": 3.58,
+    "expectancy_r": 0.0407,
+    "total_return_pct": 14.12,
+    "max_drawdown_pct": 17.49,
+    "sharpe_daily": 0.265,
+    "total_swap_usd": 168.79,
+    "final_equity": 11411.57,
+    "yearly_summary": [
+      {
+        "year": 2021,
+        "trades": 17,
+        "win_rate": 0.3529,
+        "profit_factor": 0.769,
+        "net_pnl_usd": -214.79
+      },
+      {
+        "year": 2022,
+        "trades": 85,
+        "win_rate": 0.3882,
+        "profit_factor": 1.186,
+        "net_pnl_usd": 729.09
+      },
+      {
+        "year": 2023,
+        "trades": 16,
+        "win_rate": 0.375,
+        "profit_factor": 0.507,
+        "net_pnl_usd": -641.27
+      },
+      {
+        "year": 2024,
+        "trades": 50,
+        "win_rate": 0.32,
+        "profit_factor": 1.002,
+        "net_pnl_usd": 4.25
+      },
+      {
+        "year": 2025,
+        "trades": 118,
+        "win_rate": 0.3898,
+        "profit_factor": 1.135,
+        "net_pnl_usd": 513.88
+      },
+      {
+        "year": 2026,
+        "trades": 108,
+        "win_rate": 0.3889,
+        "profit_factor": 1.205,
+        "net_pnl_usd": 1020.42
+      }
+    ]
+  },
+  "best_pb_lgbm_scaled": {
+    "threshold": 0.34,
+    "total_trades": 394,
+    "buy_trades": 257,
+    "sell_trades": 137,
+    "win_rate": 0.3782,
+    "profit_factor": 1.081,
+    "expectancy_usd": 3.58,
+    "expectancy_r": 0.0407,
+    "total_return_pct": 14.12,
+    "max_drawdown_pct": 17.49,
+    "sharpe_daily": 0.265,
+    "total_swap_usd": 168.79,
+    "final_equity": 11411.57,
+    "yearly_summary": [
+      {
+        "year": 2021,
+        "trades": 17,
+        "win_rate": 0.3529,
+        "profit_factor": 0.769,
+        "net_pnl_usd": -214.79
+      },
+      {
+        "year": 2022,
+        "trades": 85,
+        "win_rate": 0.3882,
+        "profit_factor": 1.186,
+        "net_pnl_usd": 729.09
+      },
+      {
+        "year": 2023,
+        "trades": 16,
+        "win_rate": 0.375,
+        "profit_factor": 0.507,
+        "net_pnl_usd": -641.27
+      },
+      {
+        "year": 2024,
+        "trades": 50,
+        "win_rate": 0.32,
+        "profit_factor": 1.002,
+        "net_pnl_usd": 4.25
+      },
+      {
+        "year": 2025,
+        "trades": 118,
+        "win_rate": 0.3898,
+        "profit_factor": 1.135,
+        "net_pnl_usd": 513.88
+      },
+      {
+        "year": 2026,
+        "trades": 108,
+        "win_rate": 0.3889,
+        "profit_factor": 1.205,
+        "net_pnl_usd": 1020.42
+      }
+    ]
+  },
+  "unfiltered_trend_pullback": {
+    "threshold": 0.5,
+    "total_trades": 953,
+    "buy_trades": 622,
+    "sell_trades": 331,
+    "win_rate": 0.3599,
+    "profit_factor": 0.957,
+    "expectancy_usd": -2.19,
+    "expectancy_r": -0.0149,
+    "total_return_pct": -20.91,
+    "max_drawdown_pct": 37.4,
+    "sharpe_daily": -0.105,
+    "total_swap_usd": 481.93,
+    "final_equity": 7908.8,
+    "yearly_summary": [
+      {
+        "year": 2021,
+        "trades": 23,
+        "win_rate": 0.3043,
+        "profit_factor": 0.71,
+        "net_pnl_usd": -485.14
+      },
+      {
+        "year": 2022,
+        "trades": 224,
+        "win_rate": 0.3571,
+        "profit_factor": 0.937,
+        "net_pnl_usd": -807.27
+      },
+      {
+        "year": 2023,
+        "trades": 187,
+        "win_rate": 0.3529,
+        "profit_factor": 0.854,
+        "net_pnl_usd": -1484.44
+      },
+      {
+        "year": 2024,
+        "trades": 180,
+        "win_rate": 0.3333,
+        "profit_factor": 0.932,
+        "net_pnl_usd": -587.94
+      },
+      {
+        "year": 2025,
+        "trades": 180,
+        "win_rate": 0.4056,
+        "profit_factor": 1.197,
+        "net_pnl_usd": 1508.48
+      },
+      {
+        "year": 2026,
+        "trades": 159,
+        "win_rate": 0.3585,
+        "profit_factor": 0.97,
+        "net_pnl_usd": -234.89
+      }
+    ]
+  },
+  "top_features": [
+    {
+      "feature": "corr_xau_us500_48",
+      "importance": 75
+    },
+    {
+      "feature": "corr_xau_eurusd_48",
+      "importance": 56
+    },
+    {
+      "feature": "corr_xau_usdjpy_48",
+      "importance": 56
+    },
+    {
+      "feature": "aligned_usd_proxy_24",
+      "importance": 55
+    },
+    {
+      "feature": "h4_adx_14",
+      "importance": 55
+    },
+    {
+      "feature": "aligned_d1_ret_5",
+      "importance": 53
+    },
+    {
+      "feature": "aligned_xag_ret_24",
+      "importance": 52
+    },
+    {
+      "feature": "efficiency_ratio_72",
+      "importance": 44
+    },
+    {
+      "feature": "aligned_d1_trend",
+      "importance": 39
+    },
+    {
+      "feature": "aligned_h4_ret_3",
+      "importance": 35
+    },
+    {
+      "feature": "aligned_d1_close_ema50",
+      "importance": 35
+    },
+    {
+      "feature": "pullback_depth_atr",
+      "importance": 33
+    },
+    {
+      "feature": "atr_pct",
+      "importance": 31
+    },
+    {
+      "feature": "rel_tick_vol",
+      "importance": 29
+    },
+    {
+      "feature": "vol_ratio",
+      "importance": 26
+    }
+  ]
+}

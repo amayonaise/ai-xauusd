@@ -3,7 +3,22 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .taste-skill/
-data/
-models/
 .env
 *.log
+
+# Ignore runtime DBs & API caches, keep offline Parquet datasets for Linux training/testing
+data/*
+!data/raw/
+data/raw/*
+!data/raw/*.parquet
+
+# Ignore ad-hoc research artifacts, keep production models & comparison reports needed by dashboard/tests
+models/*
+!models/phase42_*
+!models/phase4_rweighted_lgbm_xauusd_h1.joblib
+!models/phase4_walkforward_report.json
+!models/phase4_oos_trades.csv
+!models/phase35_*
+!models/pb_*
+!models/sb_walkforward_report.json
+!models/mr_walkforward_report.json
